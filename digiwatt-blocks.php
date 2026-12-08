@@ -6,7 +6,7 @@
  * Author: Erik Mitchell
  * Author URI: https://erikmitchell.net
  * Requires at least: 6.6
- * Requires PHP: 7.1
+ * Requires PHP: 7.4
  * Text Domain: dwb
  * Domain Path: /languages
  * x-release-please-start-version
@@ -29,7 +29,7 @@ if ( ! defined( 'DWB_PLUGIN_FILE' ) ) {
 if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
     require_once __DIR__ . '/vendor/autoload.php';
 
-    $dwb_update_checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+    $dwb_update_checker = YahnisElsts\PluginUpdateChecker\v6\PucFactory::buildUpdateChecker(
         'https://github.com/DigiWatts/digiwatt-blocks/',
         __FILE__,
         'digiwatt-blocks'
