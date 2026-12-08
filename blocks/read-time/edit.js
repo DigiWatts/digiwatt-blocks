@@ -2,83 +2,90 @@ import { __ } from '@wordpress/i18n';
 import { count } from '@wordpress/wordcount';
 import { store as coreStore } from '@wordpress/core-data';
 import { useSelect } from '@wordpress/data';
-import { InspectorControls } from '@wordpress/block-editor';
-import {
-	PanelBody,
-	PanelRow,
-	SelectControl,
-	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis
-	__experimentalInputControl as InputControl,
-} from '@wordpress/components';
+import { InspectorControls, useBlockProps } from '@wordpress/block-editor';
+import { PanelBody, SelectControl, TextControl } from '@wordpress/components';
 
-export default function ReadTimeEdit( { attributes, setAttributes } ) {
-	const { className, readTimeText, timePosition } = attributes;
+export default function ReadTimeEdit( {
+	attributes,
+	setAttributes,
+	context: { postId, postType },
+} ) {
+	const { readTimeText, timePosition } = attributes;
 
-	const { post } = useSelect( ( select ) => {
-		const { getEntityRecord } = select( coreStore );
-		const currentPostId = select( 'core/editor' ).getCurrentPostId();
-		const currentPostType = select( 'core/editor' ).getCurrentPostType();
+	const minutes = useSelect(
+		( select ) => {
+			if ( ! postId || ! postType ) {
+				return null;
+			}
 
-		return {
-			post: getEntityRecord( 'postType', currentPostType, currentPostId ),
-		};
-	} );
+			const record = select( coreStore ).getEditedEntityRecord(
+				'postType',
+				postType,
+				postId
+			);
 
-	// setup reading timer.
-	const getReadingTime = () => {
-		let postWordCount = 0;
-		let readingTime = '';
+			if ( ! record ) {
+				return null;
+			}
 
-		if ( typeof post !== 'undefined' && post !== null ) {
-			postWordCount = count( post.content.raw, 'words', {} );
-		}
+			const content =
+				typeof record.content === 'function'
+					? record.content( record )
+					: record.content;
 
-		const readingTimeNumber = Math.ceil( postWordCount / 200 );
+			const words = count( content || '', 'words', {} );
 
-		if ( 'before' === timePosition ) {
-			readingTime = readTimeText + ' ' + readingTimeNumber;
-		} else {
-			readingTime = readingTimeNumber + ' ' + readTimeText;
-		}
-
-		return readingTime;
-	};
-
-	const inspectorControls = (
-		<InspectorControls>
-			<PanelBody title={ __( 'Read Table', 'dwb' ) } icon="clock">
-				<PanelRow>
-					<SelectControl
-						label="Time Position"
-						labelPosition="side"
-						value={ attributes.timePosition }
-						options={ [
-							{ label: 'Before', value: 'before' },
-							{ label: 'After', value: 'after' },
-						] }
-						onChange={ ( newval ) =>
-							setAttributes( { timePosition: newval } )
-						}
-					/>
-				</PanelRow>
-				<PanelRow>
-					<InputControl
-						label="Text"
-						labelPosition="side"
-						value={ attributes.readTimeText }
-						onChange={ ( newval ) =>
-							setAttributes( { readTimeText: newval } )
-						}
-					/>
-				</PanelRow>
-			</PanelBody>
-		</InspectorControls>
+			return Math.max( 1, Math.ceil( words / 200 ) );
+		},
+		[ postId, postType ]
 	);
 
+	// Outside a post (e.g. a template without a Query Loop) show a placeholder.
+	const number = null === minutes ? 'X' : minutes;
+	const readingTime =
+		'before' === timePosition
+			? readTimeText + ' ' + number
+			: number + ' ' + readTimeText;
+
+	const blockProps = useBlockProps( {
+		className: 'wp-block-dwb-read-time-block',
+	} );
+
 	return (
-		<div>
-			{ inspectorControls }
-			<div className={ className }>{ getReadingTime() }</div>
-		</div>
+		<>
+			<InspectorControls>
+				<PanelBody title={ __( 'Read Time', 'dwb' ) }>
+					<SelectControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Number position', 'dwb' ) }
+						value={ timePosition }
+						options={ [
+							{
+								label: __( 'Before the text', 'dwb' ),
+								value: 'before',
+							},
+							{
+								label: __( 'After the text', 'dwb' ),
+								value: 'after',
+							},
+						] }
+						onChange={ ( value ) =>
+							setAttributes( { timePosition: value } )
+						}
+					/>
+					<TextControl
+						__next40pxDefaultSize
+						__nextHasNoMarginBottom
+						label={ __( 'Text', 'dwb' ) }
+						value={ readTimeText }
+						onChange={ ( value ) =>
+							setAttributes( { readTimeText: value } )
+						}
+					/>
+				</PanelBody>
+			</InspectorControls>
+			<div { ...blockProps }>{ readingTime }</div>
+		</>
 	);
 }

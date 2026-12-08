@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dwb/about-block",
+	"title": "About",
+	"category": "text",
+	"icon": "id",
+	"description": "A photo beside a short introduction.",
+	"textdomain": "dwb",
+	"attributes": {
+		"text": {
+			"type": "string",
+			"source": "html",
+			"selector": ".about-text p"
+		},
+		"mediaID": {
+			"type": "number"
+		},
+		"mediaURL": {
+			"type": "string"
+		},
+		"mediaAlt": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"spacing": {
+			"padding": true
+		}
+	},
+	"editorScript": "dwb-block-script",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css"
+}

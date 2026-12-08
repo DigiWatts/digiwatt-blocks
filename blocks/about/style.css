@@ -1,31 +1,64 @@
+/*
+ * About block. Colors, fonts and spacing come from the active theme's
+ * presets (with fallbacks), so the block follows the theme and dark mode.
+ */
 .wp-block-dwb-about-block {
-    margin-top: 3rem;
+	display: grid;
+	gap: var(--wp--preset--spacing--50, 2rem);
+	align-items: center;
+}
+
+@media (min-width: 782px) {
+	.wp-block-dwb-about-block:has(> .about-image) {
+		grid-template-columns: 40% auto;
+		gap: var(--wp--preset--spacing--60, 3rem);
+	}
+}
+
+.wp-block-dwb-about-block .about-image {
+	margin: 0;
+}
+
+.wp-block-dwb-about-block .about-image img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 4 / 5;
+	object-fit: cover;
+	border-radius: var(--wp--custom--radius--medium, 6px);
+}
+
+.wp-block-dwb-about-block .about-text p {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading, Georgia, serif);
+	font-size: var(--wp--preset--font-size--large, 1.5rem);
+	line-height: 1.45;
+}
+
+/*
+ * Markup saved before 0.5.0 (a background-image div). It is upgraded when
+ * the post is next saved in the editor; until then, style it to match.
+ */
+.wp-block-dwb-about-block:has(> .image-wrap) {
+	display: block;
 }
 
 .wp-block-dwb-about-block .image-wrap {
-    background-size: cover !important;
-    width: 100%;
-    height: 400px;
-}
-
-.wp-block-dwb-about-block .about-text-wrap {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
+	width: 100%;
+	height: clamp(240px, 40vw, 420px);
+	background-size: cover !important;
+	background-attachment: scroll !important;
+	border-radius: var(--wp--custom--radius--medium, 6px);
 }
 
 .wp-block-dwb-about-block .about-text-wrap .text-inner {
-    width: 50%;
-    margin-top: 2rem;
-    font-size: 1.25rem;
-    font-style: italic;
-    font-weight: 400;
-    line-height: 1.75rem;
+	max-width: var(--wp--style--global--content-size, 680px);
+	margin: var(--wp--preset--spacing--50, 2rem) auto 0;
 }
 
-@media (max-width: 768px) {
-    .wp-block-dwb-about-block .about-text-wrap .text-inner {
-        width: 80%;
-    }
+.wp-block-dwb-about-block .about-text-wrap .text-inner p {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading, Georgia, serif);
+	font-size: var(--wp--preset--font-size--large, 1.5rem);
+	line-height: 1.45;
 }

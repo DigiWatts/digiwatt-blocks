@@ -7,86 +7,19 @@
  */
 
 /**
- * Register Post Header block.
+ * Register the (legacy) Post Header block from blocks/post-header/block.json.
+ *
+ * The block is hidden from the inserter; it still renders in old posts.
  *
  * @access public
  * @return void
  */
 function dwb_post_header_block_init() {
-    // Skip block registration if Gutenberg is not enabled/merged.
-    if ( ! function_exists( 'register_block_type' ) ) {
-        return;
-    }
-
-    // automatically load dependencies and version.
-    $asset_file = include DWB_ASSETS_PATH . 'build/blocks.asset.php';
-    $block_slug = 'post-header';
-
     register_block_type(
-        "dwb/{$block_slug}",
+        DWB_ABSPATH . 'blocks/post-header',
         array(
-            'attributes'      => array(
-                'align'                   => array(
-                    'type'    => 'string',
-                    'default' => 'full',
-                ),
-                'featuredImageSizeSlug'   => array(
-                    'type'    => 'string',
-                    'default' => 'single',
-                ),
-                'featuredImageSizeWidth'  => array(
-                    'type'    => 'number',
-                    'default' => null,
-                ),
-                'featuredImageSizeHeight' => array(
-                    'type'    => 'number',
-                    'default' => null,
-                ),
-                'imageAlign'              => array(
-                    'type'    => 'string',
-                    'default' => 'right',
-                ),
-                'backgroundColor'         => array(
-                    'type' => 'string',
-                ),
-                'showAuthor'              => array(
-                    'type'    => 'boolean',
-                    'default' => true,
-                ),
-                'textColor'               => array(
-                    'type' => 'string',
-                ),
-            ),
-            'api_version'     => 2,
             'render_callback' => 'render_block_digiwatt_post_header',
-            'editor_script'   => 'dwb-block-script',
-            'editor_style'    => "dwb-{$block_slug}-block-editor",
-            'style'           => "dwb-{$block_slug}-block-style",
         )
-    );
-
-    wp_register_script(
-        'dwb-block-script',
-        DWB_ASSETS_URL . 'build/blocks.js',
-        $asset_file['dependencies'],
-        $asset_file['version'],
-        true
-    );
-
-    $editor_css = 'editor.css';
-    wp_register_style(
-        "dwb-{$block_slug}-block-editor",
-        DWB_ABSURL . "blocks/{$block_slug}/{$editor_css}",
-        array(),
-        filemtime( DWB_ABSPATH . "blocks/{$block_slug}/{$editor_css}" )
-    );
-
-    $style_css = 'style.css';
-    wp_register_style(
-        "dwb-{$block_slug}-block-style",
-        DWB_ABSURL . "blocks/{$block_slug}/{$style_css}",
-        array(),
-        filemtime( DWB_ABSPATH . "blocks/{$block_slug}/{$style_css}" )
     );
 }
 add_action( 'init', 'dwb_post_header_block_init' );
