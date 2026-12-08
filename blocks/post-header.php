@@ -34,42 +34,39 @@ add_action( 'init', 'dwb_post_header_block_init' );
 function render_block_digiwatt_post_header( $attributes ) {
     global $post;
 
-    $html                  = '';
-    $header_content_styles = '';
-    $header_content_style  = array();
-    $no_thumb_style        = '';
-    $align_image           = '';
+    $html           = '';
+    $no_thumb_style = '';
+    $align_image    = '';
 
-    if ( ! empty( $attributes['textColor'] ) ) {
-        $header_content_style['color'] = $attributes['textColor'];
+    // Attributes are user-editable block comment JSON: allowlist / sanitize them.
+    $image_align      = ( isset( $attributes['imageAlign'] ) && in_array( $attributes['imageAlign'], array( 'left', 'right' ), true ) ) ? $attributes['imageAlign'] : 'right';
+    $text_color       = ( isset( $attributes['textColor'] ) && is_string( $attributes['textColor'] ) ) ? $attributes['textColor'] : '';
+    $background_color = ( isset( $attributes['backgroundColor'] ) && is_string( $attributes['backgroundColor'] ) ) ? $attributes['backgroundColor'] : '';
+
+    $header_content_style = array();
+
+    if ( '' !== $text_color ) {
+        $header_content_style[] = 'color:' . $text_color;
     }
 
-    if ( ! empty( $attributes['backgroundColor'] ) ) {
-        $header_content_style['background-color'] = $attributes['backgroundColor'];
+    if ( '' !== $background_color ) {
+        $header_content_style[] = 'background-color:' . $background_color;
     }
 
-    if ( ! has_post_thumbnail() && ! empty( $attributes['backgroundColor'] ) ) {
-        $no_thumb_style = 'style="background:' . $attributes['backgroundColor'] . '; height:400px;">';
+    // safecss_filter_attr() drops declarations with unsafe values.
+    $header_content_styles = safecss_filter_attr( implode( ';', $header_content_style ) );
+
+    if ( ! has_post_thumbnail() && '' !== $background_color ) {
+        $no_thumb_style = ' style="' . esc_attr( safecss_filter_attr( 'background:' . $background_color . ';height:400px' ) ) . '"';
     }
 
-    if ( ! empty( $attributes['align'] ) ) {
-        $align_image = ' align' . $attributes['align'];
+    if ( ! empty( $attributes['align'] ) && in_array( $attributes['align'], array( 'wide', 'full' ), true ) ) {
+        $align_image = 'align' . $attributes['align'];
     }
 
-    $header_content_styles = implode(
-        ' ',
-        array_map(
-            function ( $v, $k ) {
-                return $k . ':' . $v . ';';
-            },
-            $header_content_style,
-            array_keys( $header_content_style )
-        )
-    );
-
-    $html                 .= '<div class="columns image-' . $attributes['imageAlign'] . '">';
+    $html                 .= '<div class="columns image-' . esc_attr( $image_align ) . '">';
         $html             .= '<div class="column">';
-            $html         .= '<div class="header-content" style="' . $header_content_styles . '">';
+            $html         .= '<div class="header-content" style="' . esc_attr( $header_content_styles ) . '">';
                 $html     .= '<div class="title">';
                     $html .= '<h1 class="entry-title">' . get_the_title( $post ) . '</h1>';
                 $html     .= '</div>';
@@ -84,7 +81,7 @@ function render_block_digiwatt_post_header( $attributes ) {
             $html .= '<div class="post-thumbnail">' . get_dwb_post_header_post_thumbnail( $attributes['featuredImageSizeSlug'], $post->ID ) . '</div>';
         $html     .= '</div>';
         else :
-            $html .= '<div class="column column-image no-thumb" ' . $no_thumb_style . '></div>'; // force style here.
+            $html .= '<div class="column column-image no-thumb"' . $no_thumb_style . '></div>'; // force style here.
         endif;
         $html .= '</div>';
 
@@ -128,11 +125,13 @@ function get_dwb_post_header_post_thumbnail( $size = 'full', $post_id = 0 ) {
     $thumb = '';
 
     if ( has_post_thumbnail( $post_id ) ) {
-        $thumb_id      = get_post_thumbnail_id( $post_id );
-        $thumb_src_url = wp_get_attachment_image_url( $thumb_id, $size );
-        $thumb_meta    = wp_get_attachment_metadata( $thumb_id );
-        $thumb_base    = '<img src="' . $thumb_src_url . '" class="img-responsive" />';
-        $thumb         = wp_image_add_srcset_and_sizes( $thumb_base, $thumb_meta, $thumb_id );
+        // Adds the attachment's alt text, width/height, srcset and sizes.
+        $thumb = wp_get_attachment_image(
+            get_post_thumbnail_id( $post_id ),
+            $size,
+            false,
+            array( 'class' => 'img-responsive' )
+        );
     }
 
     return wp_kses_post( $thumb );

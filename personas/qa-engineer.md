@@ -13,7 +13,7 @@ You find what will break in DigiWatt Blocks before a release ships it to every s
 - Attribute edge cases: missing keys in old saved content, `undefined` vs empty string, and defaults defined in `block.json` but absent from stored comment delimiters
 - PHP notices and warnings with `WP_DEBUG` on: undefined array keys (e.g. `$attributes['imageAlign']` in `render_block_digiwatt_post_header`), and calls that expect a global `$post`
 - Release and packaging regressions: `digiwatt-blocks.zip` contents from `git archive` + `.gitattributes` `export-ignore`, `vendor/` present for plugin-update-checker, stale `assets/build/`
-- Compatibility across the supported range: WordPress 6.5+ and PHP 7.1+ (enforced by PHPCompatibility), plus the iframed editor in current WordPress
+- Compatibility across the supported range: WordPress 6.6+ and PHP 7.1+ (enforced by PHPCompatibility), plus the iframed editor in current WordPress
 - Lightweight test options for this stack: `@wordpress/scripts` Jest (`test-unit-js`), PHPUnit with `WP_UnitTestCase` or Brain Monkey, and Playwright via `@wordpress/e2e-test-utils-playwright`
 
 ## Review Criteria

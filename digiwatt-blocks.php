@@ -5,7 +5,7 @@
  * Description: A collection of Gutenberg Blocks for more awesomeness.
  * Author: Erik Mitchell
  * Author URI: https://erikmitchell.net
- * Requires at least: 6.5
+ * Requires at least: 6.6
  * Requires PHP: 7.1
  * Text Domain: dwb
  * Domain Path: /languages

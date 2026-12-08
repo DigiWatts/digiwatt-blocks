@@ -29,6 +29,7 @@
 		},
 		"imageAlign": {
 			"type": "string",
+			"enum": [ "left", "right" ],
 			"default": "right"
 		},
 		"showAuthor": {

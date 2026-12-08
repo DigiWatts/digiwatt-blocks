@@ -13,7 +13,7 @@ You review DigiWatt Blocks as the person who will maintain it for the next two y
 - `block.json` `supports` (color, spacing, typography, align) and theme presets used in CSS instead of hard-coded attributes
 - The plugin bootstrap: the `dwb()` singleton in `includes/class-dwb.php`, the `DWB_*` constants, `includes()` registration, and the shared `dwb-block-script` handle registered on `init` priority 5
 - `@wordpress/scripts` 36 with the custom `webpack.config.js` output to `assets/build/`, plus the generated `blocks.asset.php` dependency list
-- WordPress Coding Standards 3 as configured in `phpcs.ruleset.xml` (4-space PHP indent, PHPCompatibility for PHP 7.1+, WP 6.5 minimum)
+- WordPress Coding Standards 3 as configured in `phpcs.ruleset.xml` (4-space PHP indent, PHPCompatibility for PHP 7.1+, WP 6.6 minimum)
 - PHPStan 2 with `szepeviktor/phpstan-wordpress` (currently level 1) and PHPDoc array shapes like `array<string, mixed>`
 - Internationalization: the `dwb` text domain, `__()` in both PHP and JS, and avoiding concatenated translatable strings
 

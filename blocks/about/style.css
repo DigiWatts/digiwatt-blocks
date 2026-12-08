@@ -8,10 +8,21 @@
 	align-items: center;
 }
 
+/* Keep full-width content off the viewport edges (padding support overrides). */
+.wp-block-dwb-about-block.alignfull {
+	padding-right: var(--wp--style--root--padding-right, 1.25rem);
+	padding-left: var(--wp--style--root--padding-left, 1.25rem);
+}
+
 @media (min-width: 782px) {
 	.wp-block-dwb-about-block:has(> .about-image) {
 		grid-template-columns: 40% auto;
 		gap: var(--wp--preset--spacing--60, 3rem);
+	}
+
+	/* Portrait photo beside the text; landscape when stacked on small screens. */
+	.wp-block-dwb-about-block .about-image img {
+		aspect-ratio: 4 / 5;
 	}
 }
 
@@ -23,7 +34,7 @@
 	display: block;
 	width: 100%;
 	height: auto;
-	aspect-ratio: 4 / 5;
+	aspect-ratio: 3 / 2;
 	object-fit: cover;
 	border-radius: var(--wp--custom--radius--medium, 6px);
 }
