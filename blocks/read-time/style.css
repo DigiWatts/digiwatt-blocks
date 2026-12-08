@@ -1,1 +1,6 @@
-/* main styles */
+.wp-block-dwb-read-time-block {
+	/* Without a muted preset, soften the inherited color so it works on light and dark backgrounds. */
+	color: var(--wp--preset--color--muted, color-mix(in srgb, currentColor 72%, transparent));
+	font-size: var(--wp--preset--font-size--small, 0.875rem);
+	letter-spacing: 0.02em;
+}

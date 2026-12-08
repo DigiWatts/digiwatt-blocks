@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dwb/post-header",
+	"title": "Post Header",
+	"category": "theme",
+	"icon": "layout",
+	"description": "Legacy post title, meta and featured image. Kept so existing posts still render; block themes should use their single template instead.",
+	"textdomain": "dwb",
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		},
+		"backgroundColor": {
+			"type": "string"
+		},
+		"featuredImageSizeSlug": {
+			"type": "string",
+			"default": "single"
+		},
+		"featuredImageSizeWidth": {
+			"type": "number",
+			"default": null
+		},
+		"featuredImageSizeHeight": {
+			"type": "number",
+			"default": null
+		},
+		"imageAlign": {
+			"type": "string",
+			"enum": [ "left", "right" ],
+			"default": "right"
+		},
+		"showAuthor": {
+			"type": "boolean",
+			"default": true
+		},
+		"textColor": {
+			"type": "string"
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"inserter": false
+	},
+	"editorScript": "dwb-block-script",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css"
+}

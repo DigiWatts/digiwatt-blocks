@@ -35,8 +35,8 @@
 }
     
 .wp-block-dwb-post-header .header-content a,
-.wp-block-dwb-post-header .header-contenta:hover,
-.wp-block-dwb-post-header .header-contenta:visited {
+.wp-block-dwb-post-header .header-content a:hover,
+.wp-block-dwb-post-header .header-content a:visited {
     text-decoration: none;
 }
     

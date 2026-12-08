@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "dwb/tagline-block",
+	"title": "Tagline",
+	"category": "text",
+	"icon": "format-status",
+	"description": "Legacy banner with an image and a tagline. Kept so existing content still renders.",
+	"textdomain": "dwb",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"source": "html",
+			"selector": "h1"
+		},
+		"mediaID": {
+			"type": "number"
+		},
+		"mediaURL": {
+			"type": "string",
+			"source": "attribute",
+			"selector": "img",
+			"attribute": "src"
+		},
+		"bg_color": {
+			"type": "string",
+			"default": "#8ed2fc"
+		}
+	},
+	"supports": {
+		"align": [ "wide", "full" ],
+		"html": false,
+		"inserter": false
+	},
+	"editorScript": "dwb-block-script",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css"
+}

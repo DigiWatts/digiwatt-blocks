@@ -18,3 +18,4 @@
 /phpstan.neon export-ignore
 /webpack.config.js export-ignore
 /blocks/**/*.js export-ignore
+/personas export-ignore

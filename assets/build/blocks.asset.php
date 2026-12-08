@@ -11,5 +11,5 @@
 		'wp-i18n',
 		'wp-wordcount'
 	),
-	'version' => '74528439a1fed54db1b7'
+	'version' => '02d2bda186834ad73dec'
 );
