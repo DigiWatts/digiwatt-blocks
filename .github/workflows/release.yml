@@ -22,7 +22,7 @@ jobs:
       # If a release PR was just merged, this creates the tag and GitHub release instead.
       - name: Release Please
         id: release
-        uses: googleapis/release-please-action@v4
+        uses: googleapis/release-please-action@v5
 
       # Merge the release PR right away. Pushes made with GITHUB_TOKEN don't trigger
       # new workflow runs, so release-please is run a second time below to cut the release.
@@ -37,7 +37,7 @@ jobs:
       - name: Release Please (create release)
         id: release_merged
         if: ${{ steps.release.outputs.prs_created == 'true' }}
-        uses: googleapis/release-please-action@v4
+        uses: googleapis/release-please-action@v5
 
       - name: Get release tag
         id: tag
@@ -46,7 +46,7 @@ jobs:
 
       - name: Checkout
         if: ${{ steps.tag.outputs.name }}
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ steps.tag.outputs.name }}
 
