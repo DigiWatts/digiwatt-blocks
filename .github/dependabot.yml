@@ -24,6 +24,12 @@ updates:
         dependency-type: development
         exclude-patterns:
           - "@wordpress/*"
+    ignore:
+      # typescript-eslint (via @wordpress/eslint-plugin) doesn't support TypeScript 7 yet, so
+      # lint:js fails on it. Remove once typescript-eslint supports TS 7.
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major
 
   - package-ecosystem: composer
     directory: /
