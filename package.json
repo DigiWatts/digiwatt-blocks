@@ -29,7 +29,7 @@
 	"homepage": "https://github.com/erikdmitchell/digitwatt-blocks#readme",
 	"devDependencies": {
 		"@wordpress/scripts": "^37.3.0",
-		"typescript": "~6.0.3"
+		"typescript": "~7.0.2"
 	},
 	"dependencies": {
 		"@wordpress/block-editor": "^20.2.0",
