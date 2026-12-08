@@ -1,5 +1,12 @@
 # DigiWatt Blocks Changelog
 
+## [0.5.0](https://github.com/DigiWatts/digiwatt-blocks/compare/0.4.0...0.5.0) (2026-12-08)
+
+
+### Features
+
+* block.json, API v3 and theme-aware styles ([#43](https://github.com/DigiWatts/digiwatt-blocks/issues/43)) ([ca5236f](https://github.com/DigiWatts/digiwatt-blocks/commit/ca5236f887cc528fef8d87f2ae56b14634a132a5))
+
 ## [0.4.0](https://github.com/DigiWatts/digiwatt-blocks/compare/0.3.0...0.4.0) (2026-10-12)
 
 

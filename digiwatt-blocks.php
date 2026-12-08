@@ -10,7 +10,7 @@
  * Text Domain: dwb
  * Domain Path: /languages
  * x-release-please-start-version
- * Version: 0.4.0
+ * Version: 0.5.0
  * x-release-please-end
  *
  * @package dwb
