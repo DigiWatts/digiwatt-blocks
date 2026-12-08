@@ -21,7 +21,7 @@ final class DWB {
      * @var string
      * @access public
      */
-    public $version = '0.5.0'; // x-release-please-version.
+    public $version = '0.5.1'; // x-release-please-version.
 
     /**
      * _instance
