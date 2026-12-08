@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: DigiWatt Blocks
- * Plugin URI:
+ * Plugin URI: https://digiwatts.io/
  * Description: A collection of Gutenberg Blocks for more awesomeness.
  * Author: Erik Mitchell
  * Author URI: https://erikmitchell.net
