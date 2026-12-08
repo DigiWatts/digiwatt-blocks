@@ -1,5 +1,12 @@
 # DigiWatt Blocks Changelog
 
+## [0.5.1](https://github.com/DigiWatts/digiwatt-blocks/compare/0.5.0...0.5.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump yahnis-elsts/plugin-update-checker from 5.7 to 6.0 ([#48](https://github.com/DigiWatts/digiwatt-blocks/issues/48)) ([ad14a28](https://github.com/DigiWatts/digiwatt-blocks/commit/ad14a28f89721fddb78f7c8da69408755d6ed24f))
+
 ## [0.5.0](https://github.com/DigiWatts/digiwatt-blocks/compare/0.4.0...0.5.0) (2026-12-08)
 
 
