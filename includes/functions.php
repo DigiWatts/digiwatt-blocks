@@ -50,6 +50,10 @@ add_filter( 'block_type_metadata', 'dwb_block_metadata_version' );
 /**
  * Number of minutes it takes to read a post (200 words per minute).
  *
+ * The editor preview in blocks/read-time/edit.js mirrors this; keep them in
+ * sync. str_word_count() skips numbers and non-ASCII letters, which the
+ * editor's @wordpress/wordcount counts, so the two can differ slightly.
+ *
  * @since 0.5.0
  * @param int $post_id Post ID.
  * @return int

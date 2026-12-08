@@ -33,7 +33,17 @@ export default function ReadTimeEdit( {
 					? record.content( record )
 					: record.content;
 
-			const words = count( content || '', 'words', {} );
+			// Strip shortcodes like dwb_reading_minutes() does on the front
+			// end. PHP's str_word_count() still skips numbers and non-ASCII
+			// letters, so the two counts can differ slightly on such posts.
+			// Enclosing shortcodes lose their content too, as in PHP.
+			const text = ( content || '' )
+				.replace(
+					/\[([a-z][\w-]*)(?:\s[^\]]*)?\][\s\S]*?\[\/\1\]/gi,
+					' '
+				)
+				.replace( /\[\/?[a-z][\w-]*(?:\s[^\]]*)?\]/gi, ' ' );
+			const words = count( text, 'words', {} );
 
 			return Math.max( 1, Math.ceil( words / 200 ) );
 		},
